@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agai Actions · 04 · Контент</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0d0d0d;
+  --bg2:#141414;
+  --bg3:#1a1a1a;
+  --bg4:#222;
+  --gold:#c9a070;
+  --gold2:#e8c49a;
+  --gold3:#a07840;
+  --text:#e8e4de;
+  --muted:#888;
+  --border:rgba(201,160,112,0.12);
+  --green:#4a9e7a;
+  --red:#c05050;
+  --blue:#5880c0;
+  --purple:#9060c0;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.6;overflow-x:hidden;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lineGrow{from{width:0}to{width:100%}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+
+/* HEADER */
+.header{background:rgba(13,13,13,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.header-brand{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:var(--gold);}
+.header-sub{font-size:9px;color:var(--muted);letter-spacing:2.5px;text-transform:uppercase;margin-top:2px;}
+.badge{background:rgba(201,160,112,0.1);border:1px solid rgba(201,160,112,0.25);border-radius:20px;padding:5px 14px;font-size:9px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;}
+
+/* TABS */
+.tabs{display:flex;background:var(--bg2);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{padding:13px 18px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;font-weight:500;}
+.tab:hover{color:var(--gold2);}
+.tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+
+/* PANELS */
+.panel{display:none;max-width:760px;margin:0 auto;padding:28px 20px 100px;}
+.panel.active{display:block;animation:fadeUp .4s ease both;}
+
+/* HERO */
+.hero{background:var(--bg);padding:56px 20px 40px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(201,160,112,0.06) 0%,transparent 70%);pointer-events:none;}
+.hero-eyebrow{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold3);margin-bottom:16px;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(36px,8vw,64px);font-weight:400;color:var(--text);line-height:1.05;margin-bottom:16px;}
+.hero-title em{font-style:italic;color:var(--gold);}
+.hero-desc{font-size:13px;color:var(--muted);max-width:500px;margin:0 auto 32px;line-height:1.9;}
+.hero-flow{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;margin-top:8px;}
+.flow-step{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);background:rgba(201,160,112,0.08);border:1px solid rgba(201,160,112,0.2);padding:7px 14px;border-radius:3px;}
+.flow-arrow{font-size:12px;color:var(--gold3);padding:0 6px;}
+
+/* SECTION */
+.section{margin-bottom:10px;border-radius:10px;overflow:hidden;border:1px solid var(--border);}
+.section-header{background:var(--bg2);padding:15px 20px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:background .2s;}
+.section-header:hover{background:var(--bg3);}
+.section-num{font-family:'Playfair Display',serif;font-size:20px;font-weight:400;color:var(--gold3);min-width:26px;line-height:1;}
+.section-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:var(--gold2);flex:1;}
+.section-tag{font-size:8px;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:10px;font-weight:500;}
+.tag-viral{background:rgba(192,80,80,0.15);color:#e07070;border:1px solid rgba(192,80,80,0.25);}
+.tag-authority{background:rgba(88,128,192,0.15);color:#80a8e0;border:1px solid rgba(88,128,192,0.25);}
+.tag-trust{background:rgba(74,158,122,0.15);color:#70c0a0;border:1px solid rgba(74,158,122,0.25);}
+.tag-convert{background:rgba(144,96,192,0.15);color:#b890e8;border:1px solid rgba(144,96,192,0.25);}
+.section-arrow{font-size:10px;color:var(--gold3);transition:transform .3s;}
+.section-arrow.open{transform:rotate(90deg);}
+.section-body{background:var(--bg3);padding:20px;border-top:1px solid var(--border);}
+
+/* PRINCIPLE CARD */
+.principle{display:flex;gap:16px;padding:14px 16px;background:var(--bg4);border-radius:8px;margin-bottom:8px;border-left:2px solid var(--gold3);}
+.principle-num{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold3);line-height:1;min-width:26px;}
+.principle-title{font-size:12px;font-weight:600;color:var(--gold2);margin-bottom:4px;}
+.principle-text{font-size:11px;color:var(--muted);line-height:1.7;}
+
+/* STAGE CARD */
+.stage{background:var(--bg4);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:10px;position:relative;overflow:hidden;}
+.stage::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;}
+.stage-pain::before{background:#c05050;}
+.stage-trigger::before{background:#c09050;}
+.stage-authority::before{background:var(--blue);}
+.stage-format::before{background:var(--purple);}
+.stage-lead::before{background:var(--green);}
+.stage-num{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.stage-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:var(--gold2);margin-bottom:8px;}
+.stage-desc{font-size:12px;color:var(--muted);line-height:1.8;}
+.stage-goal{display:inline-block;margin-top:10px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,160,112,0.25);padding:4px 10px;border-radius:10px;}
+
+/* BLUEPRINT */
+.blueprint{background:var(--bg4);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:10px;}
+.blueprint-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--gold2);margin-bottom:4px;}
+.blueprint-sub{font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-bottom:14px;}
+.blueprint-steps{display:flex;gap:0;flex-wrap:wrap;margin-bottom:12px;}
+.bp-step{background:rgba(201,160,112,0.08);border:1px solid rgba(201,160,112,0.15);padding:5px 10px;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin:2px;}
+.bp-step:not(:last-child)::after{content:'→';margin-left:4px;color:var(--gold3);}
+.blueprint-items{list-style:none;}
+.blueprint-items li{font-size:12px;color:#b0a898;padding:4px 0;border-bottom:1px solid rgba(201,160,112,0.06);display:flex;gap:10px;line-height:1.6;}
+.blueprint-items li:last-child{border-bottom:none;}
+.blueprint-items li::before{content:'—';color:var(--gold3);flex-shrink:0;}
+
+/* HOOK BOX */
+.hook-box{background:var(--bg);border:1px solid rgba(192,80,80,0.2);border-radius:8px;padding:14px 16px;margin-bottom:8px;}
+.hook-type{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:#e07070;margin-bottom:8px;font-weight:600;}
+.hook-examples{list-style:none;}
+.hook-examples li{font-size:12px;color:#c8c0b4;padding:4px 0;font-style:italic;border-bottom:1px solid rgba(201,160,112,0.06);}
+.hook-examples li:last-child{border-bottom:none;}
+.hook-examples li::before{content:'"';color:var(--gold3);}
+
+/* PAIN ZONE */
+.pain-zone{background:var(--bg4);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:8px;}
+.pain-zone-title{font-family:'Playfair Display',serif;font-size:15px;color:var(--gold2);margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+.pain-badge{font-size:8px;letter-spacing:1.5px;text-transform:uppercase;background:rgba(192,80,80,0.1);color:#e07070;border:1px solid rgba(192,80,80,0.2);padding:3px 8px;border-radius:10px;}
+.pain-angles{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.angle-tag{font-size:10px;color:var(--muted);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);padding:4px 10px;border-radius:4px;}
+.pain-ideas{list-style:none;}
+.pain-ideas li{font-size:12px;color:#c0b8b0;padding:5px 0;border-bottom:1px solid rgba(201,160,112,0.06);display:flex;gap:10px;line-height:1.6;font-style:italic;}
+.pain-ideas li:last-child{border-bottom:none;}
+.pain-ideas li::before{content:'→';color:var(--gold3);font-style:normal;flex-shrink:0;}
+
+/* SERIES CARD */
+.series{background:var(--bg4);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:8px;}
+.series-level{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.series-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--gold2);margin-bottom:8px;}
+.series-desc{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:10px;}
+.series-examples{list-style:none;}
+.series-examples li{font-size:11px;color:#b0a898;padding:3px 0;font-style:italic;}
+.series-examples li::before{content:'·  ';color:var(--gold3);font-style:normal;}
+
+/* MATRIX TABLE */
+.matrix{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px;}
+.matrix th{background:var(--bg);color:var(--gold);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 12px;border:1px solid var(--border);text-align:left;font-weight:600;}
+.matrix td{padding:10px 12px;border:1px solid var(--border);color:#b0a898;vertical-align:top;line-height:1.6;}
+.matrix tr:hover td{background:rgba(201,160,112,0.03);}
+.matrix td:first-child{color:var(--gold2);font-weight:500;}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:16px 0;}
+
+/* NOTE */
+.note{background:rgba(201,160,112,0.06);border-left:2px solid var(--gold3);border-radius:0 8px 8px 0;padding:12px 16px;margin:12px 0;font-size:12px;color:#c8c0b4;line-height:1.8;}
+.note strong{color:var(--gold2);font-weight:600;}
+
+/* CHECKLIST */
+.checklist{list-style:none;}
+.checklist li{font-size:12px;color:#b0a898;padding:7px 0;border-bottom:1px solid rgba(201,160,112,0.06);display:flex;align-items:flex-start;gap:10px;line-height:1.6;}
+.checklist li:last-child{border-bottom:none;}
+.checklist li::before{content:'✓';color:var(--green);font-size:10px;margin-top:3px;flex-shrink:0;font-weight:700;}
+
+/* FORMAT GRID */
+.format-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.format-card{background:var(--bg4);border:1px solid var(--border);border-radius:8px;padding:14px;}
+.format-icon{font-size:20px;margin-bottom:6px;}
+.format-name{font-size:11px;font-weight:600;color:var(--gold2);margin-bottom:4px;}
+.format-desc{font-size:10px;color:var(--muted);line-height:1.6;}
+
+/* PLATFORM CARD */
+.platform{background:var(--bg4);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:8px;}
+.platform-header{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.platform-icon{font-size:24px;}
+.platform-name{font-family:'Playfair Display',serif;font-size:17px;color:var(--gold2);}
+.platform-role{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
+.platform-freq{font-size:10px;color:var(--gold);background:rgba(201,160,112,0.08);border:1px solid rgba(201,160,112,0.15);padding:3px 10px;border-radius:10px;white-space:nowrap;}
+
+/* WEEKLY MODEL */
+.week-row{display:grid;grid-template-columns:100px 1fr;gap:12px;margin-bottom:10px;align-items:start;}
+.week-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);background:rgba(201,160,112,0.08);border:1px solid rgba(201,160,112,0.15);padding:6px 10px;border-radius:6px;text-align:center;line-height:1.4;}
+.week-content{font-size:12px;color:#b0a898;line-height:1.8;}
+
+/* MANIFESTO */
+.manifesto{background:var(--bg2);border:1px solid rgba(201,160,112,0.2);border-radius:12px;padding:28px;margin-top:16px;text-align:center;}
+.manifesto-quote{font-family:'Playfair Display',serif;font-size:clamp(18px,4vw,28px);font-weight:400;font-style:italic;color:var(--gold2);line-height:1.4;margin-bottom:16px;}
+.manifesto-sub{font-size:12px;color:var(--muted);line-height:1.8;max-width:500px;margin:0 auto;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div><div class="header-brand">Agai Actions</div><div class="header-sub">Brand Intelligence HQ</div></div>
+  <div class="badge">04 · Контент</div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showPanel('strategy',this)">Стратегия</div>
+  <div class="tab" onclick="showPanel('system',this)">Система</div>
+  <div class="tab" onclick="showPanel('series',this)">Серии</div>
+  <div class="tab" onclick="showPanel('blueprints',this)">Blueprints</div>
+  <div class="tab" onclick="showPanel('hooks',this)">Хуки</div>
+  <div class="tab" onclick="showPanel('pains',this)">Боли</div>
+  <div class="tab" onclick="showPanel('execution',this)">Execution</div>
+  <div class="tab" onclick="showPanel('matrix',this)">Matrix</div>
+</div>
+
+<!-- ======= STRATEGY ======= -->
+<div class="panel active" id="panel-strategy">
+
+  <div class="hero" style="padding:40px 0 32px;margin-bottom:24px;">
+    <div class="hero-eyebrow">Блок 04 · Контентная стратегия</div>
+    <h1 class="hero-title">Контент который<br><em>захватывает нишу</em></h1>
+    <p class="hero-desc">Не красивые ролики ради просмотров. Система которая находит боли, усиливает триггеры и переводит внимание в заявки.</p>
+    <div class="hero-flow">
+      <div class="flow-step">Pain Discovery</div><div class="flow-arrow">→</div>
+      <div class="flow-step">Trigger Domination</div><div class="flow-arrow">→</div>
+      <div class="flow-step">Authority Layer</div><div class="flow-arrow">→</div>
+      <div class="flow-step">Killer Format</div><div class="flow-arrow">→</div>
+      <div class="flow-step">Lead Capture</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)"><div class="section-num">①</div><div class="section-title">Главный принцип</div><div class="section-arrow open">▶</div></div>
+    <div class="section-body">
+      <div class="note"><strong>Двигатель контента в нише home improvement — не красивый интерьер.</strong><br>А боль + раздражение + недоверие + хаос рынка. Поверх этого добавляется экспертность, эстетика, бренд и доверие.</div>
+      <div class="principle"><div class="principle-num">→</div><div><div class="principle-title">Контент строится вокруг того что реально болит клиенту</div><div class="principle-text">Люди реагируют не на красоту, а на стресс, страх ошибиться, раздражение, плохой опыт, потерю денег. Главный вопрос всегда: "Что сейчас реально бесит, пугает или тревожит клиента?"</div></div></div>
+      <div class="principle"><div class="principle-num">→</div><div><div class="principle-title">Правильная контент-воронка</div><div class="principle-text">Pain → Trigger → Trust → Authority → Conversion. Боль → Зацепка → Доверие → Экспертность → Заявка. Это и есть логика системы.</div></div></div>
+      <div class="principle"><div class="principle-num">→</div><div><div class="principle-title">Один ролик = одна сильная мысль</div><div class="principle-text">Не 5 советов. Не 3 проблемы. Одна сильная мысль, один pain, один truth — это работает сильнее чем перегруженный ролик.</div></div></div>
+      <div class="principle"><div class="principle-num">→</div><div><div class="principle-title">Одна тема = контент-кластер</div><div class="principle-text">Не снять один ролик и двигаться дальше. Сильная тема разворачивается в серию: talking head, humor, visual proof, carousel, story — разные форматы одной идеи.</div></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)"><div class="section-num">②</div><div class="section-title">5 главных триггеров вирусности</div><div class="section-arrow open">▶</div></div>
+    <div class="section-body">
+      <div class="note">Вирусность в нише home services строится не на красивом результате, а на триггерах.</div>
+      <div class="principle"><div class="principle-num">1</div><div><div class="principle-title">Боль</div><div class="principle-text">"Вот что всех бесит."</div></div></div>
+      <div class="principle"><div class="principle-num">2</div><div><div class="principle-title">Конфликт</div><div class="principle-text">"Вот что люди делают неправильно."</div></div></div>
+      <div class="principle"><div class="principle-num">3</div><div><div class="principle-title">Правда</div><div class="principle-text">"Вот что вам никто не говорит."</div></div></div>
+      <div class="principle"><div class="principle-num">4</div><div><div class="principle-title">Ошибка</div><div class="principle-text">"Вот где люди теряют деньги."</div></div></div>
+      <div class="principle"><div class="principle-num">5</div><div><div class="principle-title">Разоблачение</div><div class="principle-text">"Вот почему у вас получилось плохо."</div></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)"><div class="section-num">③</div><div class="section-title">5 этапов контент-стратегии</div><div class="section-arrow open">▶</div></div>
+    <div class="section-body">
+      <div class="stage stage-pain">
+        <div class="stage-num">Этап 1</div>
+        <div class="stage-title">Pain Discovery</div>
+        <div class="stage-desc">Тестируем разные боли и смотрим что реально вызывает сильную реакцию. На старте не угадываем — тестируем. Контент острый, цепляющий, relatable, конфликтный.</div>
+        <div class="stage-goal">Цель: найти триггер</div>
+      </div>
+      <div class="stage stage-trigger">
+        <div class="stage-num">Этап 2</div>
+        <div class="stage-title">Trigger Domination</div>
+        <div class="stage-desc">Когда нашли боль которая стреляет — бьём в неё системно. Одна найденная тема разворачивается в серию: юмор, разбор, реакция, визуальный пример, мини-кейс, before/after. Начинаем захватывать тему как свою территорию.</div>
+        <div class="stage-goal">Цель: захватить тему</div>
+      </div>
+      <div class="stage stage-authority">
+        <div class="stage-num">Этап 3</div>
+        <div class="stage-title">Authority Layer</div>
+        <div class="stage-desc">Когда внимание есть — показываем почему именно мы. Почему вы реально понимаете проблему, как решаете лучше других, в чём стандарт и система. Отвечаем на вопрос: "Окей, почему именно вам можно доверить это?"</div>
+        <div class="stage-goal">Цель: построить доверие</div>
+      </div>
+      <div class="stage stage-format">
+        <div class="stage-num">Этап 4</div>
+        <div class="stage-title">Killer Format</div>
+        <div class="stage-desc">Находим 1–2 формата которые стабильно дают внимание и узнаваемость. Не снимать всё подряд, а найти свой фирменный вирусный контент-двигатель который работает снова и снова.</div>
+        <div class="stage-goal">Цель: найти формат-убийцу</div>
+      </div>
+      <div class="stage stage-lead">
+        <div class="stage-num">Этап 5</div>
+        <div class="stage-title">Lead Capture</div>
+        <div class="stage-desc">Когда внимание и доверие есть — собираем заявки. Контент работает как инструмент заявки. Усиливаем CTA, social proof, кейсы, workflow clarity. Отвечаем: "Окей, мне это близко. Что дальше?"</div>
+        <div class="stage-goal">Цель: заявки</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)"><div class="section-num">④</div><div class="section-title">Три уровня контента · 20/50/30</div><div class="section-arrow open">▶</div></div>
+    <div class="section-body">
+      <div class="note"><strong>Ошибка:</strong> делать только Hero — бренд станет шумным но пустым. Только Core — умным но скучным. Только Support — живым но слабым.</div>
+      <div class="principle"><div class="principle-num" style="color:#e07070;">20%</div><div><div class="principle-title">Hero Content · Внимание и охват</div><div class="principle-text">Provocative reels, hot takes, myth busting, "this is why…", strong before/after с tension, humor pain-based videos. Цель — новая аудитория.</div></div></div>
+      <div class="principle"><div class="principle-num" style="color:var(--blue);">50%</div><div><div class="principle-title">Core Content · Доверие и экспертность</div><div class="principle-text">Breakdowns, process content, educational content, system explanation, sourcing, design guidance. Цель — доверие + экспертность.</div></div></div>
+      <div class="principle"><div class="principle-num" style="color:var(--green);">30%</div><div><div class="principle-title">Support Content · Живость бренда</div><div class="principle-text">Stories, behind the scenes, small updates, polls, team moments, casual content. Цель — присутствие + близость.</div></div></div>
+    </div>
+  </div>
+
+  <div class="manifesto">
+    <div class="manifesto-quote">"Agai Actions не должен быть просто wallpaper page.<br>Он должен владеть разговором о wallpaper category."</div>
+    <div class="manifesto-sub">Если человек думает про wallpaper mistakes, quality, install, prep или choice — он должен постепенно начинать вспоминать вас. Вот это сильный бренд-контент.</div>
+  </div>
+
+</div>
+
+<!-- ======= SYSTEM ======= -->
+<div class="panel" id="panel-system">
+
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)"><div class="section-num">①</div><div class="section-title">Операционный цикл контента</div><div class="section-arrow open">▶</div></div>
+    <div class="section-body">
+      <div class="note"><strong>Topic → Angle → Format → Hook → Distribution → Feedback → Repeat</strong><br>Каждая публикация — часть большой логики, не случайный ролик.</div>
+      <div class="principle"><div class="principle-num">1</div><div><div class="principle-title">Topic · Тема</div><div class="principle-text">Цена, плохой подрядчик, prep, сроки, выбор обоев, почему job выглядит дёшево.</div></div></div>
+      <div class="principle"><div class="principle-num">2</div><div><div class="principle-title">Angle · Угол атаки</div><div class="principle-text">Одна тема — разные углы. Тема "цена" может быть: "почему кажется дорогим", "почему дешёвый install становится дорогим", "что реально влияет на цену".</div></div></div>
+      <div class="principle"><div class="principle-num">3</div><div><div class="principle-title">Format · Формат подачи</div><div class="principle-text">Talking head, voice-over, humor skit, POV, cinematic reveal, text-led, myth-busting, reaction, carousel.</div></div></div>
+      <div class="principle"><div class="principle-num">4</div><div><div class="principle-title">Hook · Заход</div><div class="principle-text">Критически важно. "Nobody tells you this…" / "This is why most wallpaper jobs look cheap." / "If your contractor says this, run."</div></div></div>
+      <div class="principle"><div class="principle-num">5</div><div><div class="principle-title">Distribution · Публикация</div><div class="principle-text">Instagram Reel → TikTok → Story follow-up → Pinterest visual → YouTube Short. Одна идея живёт везде.</div></div></div>
+      <div class="principle"><div class="principle-num">6</div><div><div class="principle-title">Feedback · Анализ</div><div class="principle-text">Смотреть не "нравится/нет", а: удержание, пересылки, сохранения, комментарии, входящие заявки, ответы в DM.</div></div></div>
+      <div class="principle"><div class="principle-num">7</div><div><div class="principle-title">Repeat · Масштабирование</div><div class="principle-text">Если тема зашла — не бросать. Удваивать через разные форматы и углы. Захватываем тему как территорию.</div></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)"><div class="section-num">②</div><div class="section-title">Три роли внутри команды</div><div class="section-arrow open">▶</div></div>
+    <div class="section-body">
+      <div class="format-grid">
+        <div class="format-card"><div class="format-icon">🎙</div><div class="format-name">Face / Voice</div><div class="format-desc">Рахман и Арам. Говорят, формулируют, держат энергию. Talking head, voice-over, opinion content.</div></div>
+        <div class="format-card"><div class="format-icon">📹</div><div class="format-name">Capture</div><div class="format-desc">Постоянно фиксирует: jobs, детали, before/after, mistakes, prep, textures, conversations, process.</div></div>
+        <div class="format-card" style="grid-column:span 2;"><div class="format-icon">🎯</div><div class="format-name">Content Filter</div><div class="format-desc">Решает что реально выкладывать. "Этот кусок реально цепляет или это просто очередной красивый кусок?" Превращает съёмку в стратегию.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)"><div class="section-num">③</div><div class="section-title">Главный принцип: сырьё из реальной работы</div><div class="section-arrow open">▶</div></div>
+    <div class="section-body">
+      <div class="note"><strong>Каждый рабочий день — это день добычи контент-материала.</strong> Вы не "идёте снимать контент отдельно". Вы работаете — и одновременно добываете материал.</div>
+      <ul class="checklist">
+        <li>Реальные проекты — до/после, процесс, prep, install, детали, проблемы, решения</li>
+        <li>Реальные боли клиентов — вопросы, сомнения, страхи, возражения, confusion</li>
+        <li>Реальные косяки рынка — плохие стены, плохой prep, contractor mistakes</li>
+        <li>Реальные разговоры — что клиенты спрашивают, что понимают неправильно</li>
+        <li>Реальные материалы — wallpaper books, selections, textures, sourcing</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)"><div class="section-num">④</div><div class="section-title">Stories Architecture</div><div class="section-arrow open">▶</div></div>
+    <div class="section-body">
+      <div class="note">Stories — не остатки от основного контента. Это пульс бренда. 5 функций каждый день.</div>
+      <div class="principle"><div class="principle-num">1</div><div><div class="principle-title">Today on the job</div><div class="principle-text">Что происходит сегодня. Живое доказательство что бренд работает.</div></div></div>
+      <div class="principle"><div class="principle-num">2</div><div><div class="principle-title">Quick truth</div><div class="principle-text">Маленькая жёсткая мысль. Инсайт дня.</div></div></div>
+      <div class="principle"><div class="principle-num">3</div><div><div class="principle-title">Behind the scenes</div><div class="principle-text">Процесс, люди, детали. Делает бренд живым и настоящим.</div></div></div>
+      <div class="principle"><div class="principle-num">4</div><div><div class="principle-title">Sample / wallpaper / texture</div><div class="principle-text">Прогрев под product side. Показываем образцы, книги, текстуры.</div></div></div>
+      <div class="principle"><div class="principle-num">5</div><div><div class="principle-title">Poll / question / reaction</div><div class="principle-text">Вовлечение аудитории. Опросы, вопросы, реакции.</div></div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ======= SERIES ======= -->
+<div class="panel" id="panel-series">
+
+  <div class="note" style="margin-bottom:16px;">12 контент-серий — это каркас всего. Одна идея → кладём в серию → выбираем формат → делаем контент. Без постоянного "что бы сегодня выложить?"</div>
+
+  <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;padding-left:4px;">Viral Series · Внимание и охват</div>
+
+  <div class="series">
+    <div class="series-level">Series 1 · Viral</div>
+    <div class="series-title">"What Nobody Tells You"</div>
+    <div class="series-desc">Жёсткая правда / разоблачение / hot take. Ломает ожидание или раскрывает скрытую правду рынка.</div>
+    <ul class="series-examples">
+      <li>"What nobody tells you about wallpaper installation…"</li>
+      <li>"The biggest lie in wallpaper installation is…"</li>
+      <li>"Nobody explains this part to homeowners."</li>
+    </ul>
+  </div>
+
+  <div class="series">
+    <div class="series-level">Series 2 · Viral</div>
+    <div class="series-title">"This Is Why It Looks Cheap"</div>
+    <div class="series-desc">Критика плохой работы / pain + visual proof. Конкретные ошибки и почему результат выглядит дёшево.</div>
+    <ul class="series-examples">
+      <li>"This is why most wallpaper jobs look cheap"</li>
+      <li>Плохая стыковка, плохой prep, кривые швы, пузыри</li>
+      <li>Дешёвый визуальный результат vs правильное</li>
+    </ul>
+  </div>
+
+  <div class="series">
+    <div class="series-level">Series 3 · Viral</div>
+    <div class="series-title">"Clients Think / Reality"</div>
+    <div class="series-desc">Юмор / relatable / POV. Разница между тем что думает клиент и тем как это реально происходит.</div>
+    <ul class="series-examples">
+      <li>"What clients think wallpaper install is vs what it actually is"</li>
+      <li>"When they say the walls are ready"</li>
+      <li>"POV: you hired the cheapest installer"</li>
+    </ul>
+  </div>
+
+  <div class="series">
+    <div class="series-level">Series 4 · Viral</div>
+    <div class="series-title">"Stop Doing This"</div>
+    <div class="series-desc">Быстрый opinion / direct warning. Прямо говоришь что нужно перестать делать.</div>
+    <ul class="series-examples">
+      <li>"Stop choosing wallpaper like this."</li>
+      <li>"Stop skipping wall prep."</li>
+      <li>"Stop hiring general contractors for wallpaper."</li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+  <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;padding-left:4px;">Authority Series · Экспертность и доверие</div>
+
+  <div class="series">
+    <div class="series-level">Series 5 · Authority</div>
+    <div class="series-title">"Why This Actually Matters"</div>
+    <div class="series-desc">Экспертное объяснение почему что-то важно. Спокойная, умная подача.</div>
+    <ul class="series-examples">
+      <li>"Why wall prep matters more than the wallpaper itself"</li>
+      <li>"Why pattern alignment changes the entire room"</li>
+      <li>"Why wallpaper pricing feels confusing"</li>
+    </ul>
+  </div>
+
+  <div class="series">
+    <div class="series-level">Series 6 · Authority</div>
+    <div class="series-title">"How We Do It Right"</div>
+    <div class="series-desc">Process authority. Показываем наш подход и как должен выглядеть правильный процесс.</div>
+    <ul class="series-examples">
+      <li>Как проходит consultation, sourcing, prep, install</li>
+      <li>Как оцениваем стены, выбираем решение под комнату</li>
+    </ul>
+  </div>
+
+  <div class="series">
+    <div class="series-level">Series 7 · Authority</div>
+    <div class="series-title">"How to Choose the Right Wallpaper"</div>
+    <div class="series-desc">Design + expertise. Не "вот красивые варианты", а правильное решение для реального пространства.</div>
+    <ul class="series-examples">
+      <li>Для спальни, гостиной, accent wall, маленькой комнаты</li>
+      <li>Для плохого света, для high-end look</li>
+    </ul>
+  </div>
+
+  <div class="series">
+    <div class="series-level">Series 8 · Authority</div>
+    <div class="series-title">"Wallpaper Truths"</div>
+    <div class="series-desc">Короткие жёсткие инсайты. Очень лёгкий в производстве формат с сильным brand voice.</div>
+    <ul class="series-examples">
+      <li>"Expensive wallpaper can still look bad."</li>
+      <li>"Good wallpaper won't save bad walls."</li>
+      <li>"The wallpaper is not the problem. The prep is."</li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+  <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;padding-left:4px;">Trust / Brand Series · Близость и конверсия</div>
+
+  <div class="series">
+    <div class="series-level">Series 9 · Trust</div>
+    <div class="series-title">"Inside the Job"</div>
+    <div class="series-desc">Behind the scenes / real workflow. Реальная рабочая жизнь бренда.</div>
+    <ul class="series-examples">
+      <li>Утренний выезд, осмотр стен, unpacking, install, final look</li>
+    </ul>
+  </div>
+
+  <div class="series">
+    <div class="series-level">Series 10 · Brand</div>
+    <div class="series-title">"Why We Built This Company"</div>
+    <div class="series-desc">Бренд-позиция / personal authority. Во что верите и почему бренд устроен именно так.</div>
+    <ul class="series-examples">
+      <li>Почему не работаем как обычные contractors</li>
+      <li>Почему wallpaper deserves specialization</li>
+    </ul>
+  </div>
+
+  <div class="series">
+    <div class="series-level">Series 11 · Convert</div>
+    <div class="series-title">"What It Looks Like to Work With Us"</div>
+    <div class="series-desc">Снятие тревоги / conversion trust. Показывает что с вами работать понятно, удобно и спокойно.</div>
+    <ul class="series-examples">
+      <li>Как начать, что нужно подготовить, как проходит estimate</li>
+    </ul>
+  </div>
+
+  <div class="series">
+    <div class="series-level">Series 12 · Convert</div>
+    <div class="series-title">"From Idea to Wall"</div>
+    <div class="series-desc">Полный путь клиента. Из идеи/вдохновения до финального результата. Продаёт полный пакет.</div>
+    <ul class="series-examples">
+      <li>Inspiration → sourcing → prep → install → reveal</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ======= BLUEPRINTS ======= -->
+<div class="panel" id="panel-blueprints">
+
+  <div class="note" style="margin-bottom:16px;">5 повторяемых шаблонов сильной подачи. Каждый ролик собирается по одному из них — быстрее, сильнее, стабильнее.</div>
+
+  <div class="blueprint">
+    <div class="blueprint-title">Blueprint 1 · Viral Opinion Video</div>
+    <div class="blueprint-sub">Для боли, хука, охвата и вирусности</div>
+    <div class="blueprint-steps">
+      <div class="bp-step">Hook</div><div class="bp-step">Tension</div><div class="bp-step">Core Truth</div><div class="bp-step">Quick Explanation</div><div class="bp-step">Proof</div><div class="bp-step">CTA</div>
+    </div>
+    <ul class="blueprint-items">
+      <li>Hook: сразу сильная фраза — "Nobody tells you this about wallpaper."</li>
+      <li>Tension: создаёшь конфликт — рынок делает неправильно, клиенты ошибаются</li>
+      <li>Core Truth: одна сильная мысль. Не 10 мыслей — одна</li>
+      <li>Quick Explanation: коротко объясняешь почему это так</li>
+      <li>Proof: показываешь объект, стену, пример, косяк</li>
+      <li>CTA: заканчиваешь мыслью или мягким действием</li>
+    </ul>
+  </div>
+
+  <div class="blueprint">
+    <div class="blueprint-title">Blueprint 2 · Pain + Visual Proof</div>
+    <div class="blueprint-sub">Для боли + доказательства + доверия</div>
+    <div class="blueprint-steps">
+      <div class="bp-step">Pain Hook</div><div class="bp-step">Show Problem</div><div class="bp-step">Explain Why</div><div class="bp-step">Show Right</div><div class="bp-step">Position</div><div class="bp-step">CTA</div>
+    </div>
+    <ul class="blueprint-items">
+      <li>Pain Hook: "This is exactly why people regret wallpaper jobs."</li>
+      <li>Show the problem: реальный визуальный косяк</li>
+      <li>Explain why: что не так и почему это важно</li>
+      <li>Show what should happen: правильный вариант / результат</li>
+      <li>Positioning line: подчёркиваешь ваш стандарт</li>
+    </ul>
+  </div>
+
+  <div class="blueprint">
+    <div class="blueprint-title">Blueprint 3 · Educational Authority</div>
+    <div class="blueprint-sub">Для экспертности, сохранений и доверия</div>
+    <div class="blueprint-steps">
+      <div class="bp-step">Misunderstanding</div><div class="bp-step">Reframe</div><div class="bp-step">Explain</div><div class="bp-step">Real Example</div><div class="bp-step">Takeaway</div>
+    </div>
+    <ul class="blueprint-items">
+      <li>"A lot of homeowners think wallpaper starts with the wallpaper. It doesn't."</li>
+      <li>Ломаешь привычную логику</li>
+      <li>Даёшь понятное объяснение</li>
+      <li>Показываешь в реальном проекте</li>
+      <li>Оставляешь с ясной мыслью</li>
+    </ul>
+  </div>
+
+  <div class="blueprint">
+    <div class="blueprint-title">Blueprint 4 · Relatable / Humor</div>
+    <div class="blueprint-sub">Для вирусности, пересылок и человечности</div>
+    <div class="blueprint-steps">
+      <div class="bp-step">Relatable Setup</div><div class="bp-step">Humor Turn</div><div class="bp-step">Truth Under Joke</div><div class="bp-step">Quick Payoff</div>
+    </div>
+    <ul class="blueprint-items">
+      <li>"When the client says the walls are ready…"</li>
+      <li>Делаешь смешной но узнаваемый поворот</li>
+      <li>Под шуткой — реальная правда рынка</li>
+      <li>Короткая сильная концовка</li>
+    </ul>
+  </div>
+
+  <div class="blueprint">
+    <div class="blueprint-title">Blueprint 5 · Before / After with Context</div>
+    <div class="blueprint-sub">Для результата + доверия + perceived value</div>
+    <div class="blueprint-steps">
+      <div class="bp-step">Before</div><div class="bp-step">What Was Wrong</div><div class="bp-step">Process</div><div class="bp-step">After</div><div class="bp-step">Why It Works</div><div class="bp-step">Soft Close</div>
+    </div>
+    <ul class="blueprint-items">
+      <li>Before: исходная точка</li>
+      <li>What was wrong: почему пространство не работало</li>
+      <li>Process: 2–4 визуальных шага</li>
+      <li>After: финал</li>
+      <li>Why it works now: объясняешь почему комната выглядит сильно</li>
+      <li>"This is what happens when wallpaper is chosen and installed the right way."</li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="note"><strong>Главное правило сильного ролика:</strong> Hook → Tension → Value → Proof → Position → CTA<br>Если это есть — ролик живёт. Если нет — умирает даже при красивой картинке.</div>
+
+</div>
+
+<!-- ======= HOOKS ======= -->
+<div class="panel" id="panel-hooks">
+
+  <div class="note" style="margin-bottom:16px;"><strong>Хук — это половина успеха.</strong> Без него даже сильная тема умирает. Up to 50% зрителей уходят в первые 3 секунды.</div>
+
+  <div class="hook-box">
+    <div class="hook-type">Type 1 · Hard Truth</div>
+    <ul class="hook-examples">
+      <li>Nobody tells you this about wallpaper…"</li>
+      <li>This is the truth about wallpaper installation."</li>
+      <li>Most people get this completely wrong…"</li>
+      <li>This is what nobody explains to homeowners."</li>
+    </ul>
+  </div>
+
+  <div class="hook-box">
+    <div class="hook-type">Type 2 · Warning</div>
+    <ul class="hook-examples">
+      <li>If your contractor says this, run."</li>
+      <li>Stop doing this before wallpaper."</li>
+      <li>This mistake will ruin the whole room."</li>
+      <li>Before you install wallpaper, watch this."</li>
+    </ul>
+  </div>
+
+  <div class="hook-box">
+    <div class="hook-type">Type 3 · Pain</div>
+    <ul class="hook-examples">
+      <li>This is why your wallpaper still looks cheap."</li>
+      <li>This is why people regret wallpaper jobs."</li>
+      <li>This is what makes homeowners overpay."</li>
+      <li>This is exactly why rooms look unfinished."</li>
+    </ul>
+  </div>
+
+  <div class="hook-box">
+    <div class="hook-type">Type 4 · Opinion / Position</div>
+    <ul class="hook-examples">
+      <li>Wallpaper isn't expensive. Bad decisions are."</li>
+      <li>Most wallpaper jobs fail before installation even starts."</li>
+      <li>Expensive wallpaper doesn't guarantee a good result."</li>
+      <li>The wallpaper is not the problem."</li>
+    </ul>
+  </div>
+
+  <div class="hook-box">
+    <div class="hook-type">Type 5 · Relatable</div>
+    <ul class="hook-examples">
+      <li>When the client says the walls are ready…"</li>
+      <li>POV: you hired the cheapest installer."</li>
+      <li>What homeowners think wallpaper install takes…"</li>
+      <li>When the contractor says he 'also does wallpaper'…"</li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Умные CTA · не "book now"</div>
+  <div class="hook-box" style="border-color:rgba(74,158,122,0.25);">
+    <div class="hook-type" style="color:var(--green);">CTA for Trust</div>
+    <ul class="hook-examples">
+      <li>This matters more than most people realize."</li>
+      <li>That's exactly why this part matters."</li>
+    </ul>
+  </div>
+  <div class="hook-box" style="border-color:rgba(88,128,192,0.25);">
+    <div class="hook-type" style="color:#80a8e0;">CTA for Save / Share</div>
+    <ul class="hook-examples">
+      <li>Save this if wallpaper is on your list."</li>
+      <li>Send this to someone planning a room."</li>
+    </ul>
+  </div>
+  <div class="hook-box" style="border-color:rgba(144,96,192,0.25);">
+    <div class="hook-type" style="color:#b890e8;">CTA for Conversion</div>
+    <ul class="hook-examples">
+      <li>If you're not sure where to start, that's exactly what we help with."</li>
+      <li>If you want this done right the first time, start with the walls."</li>
+      <li>If you're planning wallpaper, DM us and we'll point you in the right direction."</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ======= PAINS ======= -->
+<div class="panel" id="panel-pains">
+
+  <div class="note" style="margin-bottom:16px;">8 зон боли — источник 80% контента. Каждая зона → темы → углы → форматы → серии.</div>
+
+  <div class="pain-zone">
+    <div class="pain-zone-title">💰 Цена <span class="pain-badge">Pain Zone 1</span></div>
+    <div class="pain-angles">
+      <span class="angle-tag">почему кажется дорогим</span><span class="angle-tag">дешёвый становится дорогим</span><span class="angle-tag">что влияет на цену</span><span class="angle-tag">разные котировки</span>
+    </div>
+    <ul class="pain-ideas">
+      <li>"Wallpaper isn't expensive. Bad prep is."</li>
+      <li>"This is why your $2k job turns into $6k"</li>
+      <li>"You're not paying for wallpaper. You're paying for what's under it."</li>
+      <li>"This is what installers don't include in their quote"</li>
+    </ul>
+  </div>
+
+  <div class="pain-zone">
+    <div class="pain-zone-title">😤 Качество <span class="pain-badge">Pain Zone 2</span></div>
+    <div class="pain-angles">
+      <span class="angle-tag">выглядит дёшево</span><span class="angle-tag">ошибки в деталях</span><span class="angle-tag">что отличает premium</span>
+    </div>
+    <ul class="pain-ideas">
+      <li>"This is why your wallpaper looks cheap"</li>
+      <li>"Even expensive wallpaper can look bad"</li>
+      <li>"Look at this seam — this is the difference"</li>
+      <li>"This one detail ruins the entire room"</li>
+    </ul>
+  </div>
+
+  <div class="pain-zone">
+    <div class="pain-zone-title">🧱 Wall Prep <span class="pain-badge">Pain Zone 3</span></div>
+    <div class="pain-angles">
+      <span class="angle-tag">prep важнее обоев</span><span class="angle-tag">что будет без prep</span><span class="angle-tag">стены почти никогда не готовы</span>
+    </div>
+    <ul class="pain-ideas">
+      <li>"This is why wallpaper fails"</li>
+      <li>"Your walls are not ready. Here's why."</li>
+      <li>"The biggest mistake happens before install"</li>
+      <li>"Prep is where 80% of the result is decided"</li>
+    </ul>
+  </div>
+
+  <div class="pain-zone">
+    <div class="pain-zone-title">🔨 Подрядчики <span class="pain-badge">Pain Zone 4</span></div>
+    <div class="pain-angles">
+      <span class="angle-tag">не умеют работать с обоями</span><span class="angle-tag">нет ответственности</span><span class="angle-tag">обои — не просто задача</span>
+    </div>
+    <ul class="pain-ideas">
+      <li>"Your contractor doesn't specialize in wallpaper"</li>
+      <li>"This is what happens when contractors 'try' wallpaper"</li>
+      <li>"Stop hiring people who 'also do wallpaper'"</li>
+      <li>"Wallpaper is not paint. And this is why."</li>
+    </ul>
+  </div>
+
+  <div class="pain-zone">
+    <div class="pain-zone-title">🎨 Выбор обоев <span class="pain-badge">Pain Zone 5</span></div>
+    <div class="pain-angles">
+      <span class="angle-tag">красиво онлайн — плохо в жизни</span><span class="angle-tag">неправильный выбор</span><span class="angle-tag">как выбирать правильно</span>
+    </div>
+    <ul class="pain-ideas">
+      <li>"This wallpaper looks amazing online but fails in real rooms"</li>
+      <li>"Stop choosing wallpaper like this"</li>
+      <li>"Most people pick wallpaper backwards"</li>
+      <li>"This is how to actually choose wallpaper"</li>
+    </ul>
+  </div>
+
+  <div class="pain-zone">
+    <div class="pain-zone-title">✨ Результат / Эстетика <span class="pain-badge">Pain Zone 6</span></div>
+    <div class="pain-angles">
+      <span class="angle-tag">комната выглядит "не так"</span><span class="angle-tag">что делает premium</span>
+    </div>
+    <ul class="pain-ideas">
+      <li>"This is what makes a room feel premium"</li>
+      <li>"Wallpaper alone won't fix this"</li>
+      <li>"This changes the entire feel of the space"</li>
+    </ul>
+  </div>
+
+  <div class="pain-zone">
+    <div class="pain-zone-title">❓ Непонятность процесса <span class="pain-badge">Pain Zone 7</span></div>
+    <div class="pain-angles">
+      <span class="angle-tag">с чего начать</span><span class="angle-tag">как всё устроено</span>
+    </div>
+    <ul class="pain-ideas">
+      <li>"If you're thinking about wallpaper, start here"</li>
+      <li>"This is what nobody explains about the process"</li>
+      <li>"This is how a wallpaper project actually works"</li>
+    </ul>
+  </div>
+
+  <div class="pain-zone">
+    <div class="pain-zone-title">🤦 Ошибки клиентов <span class="pain-badge">Pain Zone 8</span></div>
+    <div class="pain-angles">
+      <span class="angle-tag">типичные ошибки</span><span class="angle-tag">что портит результат</span>
+    </div>
+    <ul class="pain-ideas">
+      <li>"This mistake costs you thousands"</li>
+      <li>"Most homeowners do this wrong"</li>
+      <li>"If you're planning wallpaper, don't do this"</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ======= EXECUTION ======= -->
+<div class="panel" id="panel-execution">
+
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)"><div class="section-num">①</div><div class="section-title">Производственная модель</div><div class="section-arrow open">▶</div></div>
+    <div class="section-body">
+      <div class="note"><strong>Capture in bulk → Build in clusters → Distribute in waves</strong><br>Снимать пакетно → собирать кластерами → выкладывать волнами.</div>
+      <div class="principle"><div class="principle-num">1</div><div><div class="principle-title">Capture Days · 2–3 дня в неделю</div><div class="principle-text">Во время работы и выездов активно собираем сырьё. Снимается всё: стены, до/после, prep, детали, ошибки, процесс, речь, реакции, хорошие и плохие примеры.</div></div></div>
+      <div class="principle"><div class="principle-num">2</div><div><div class="principle-title">Idea Sorting · 1 раз в неделю</div><div class="principle-text">Сортируем материал не по красоте, а по боли / теме / хук-потенциалу / визуальной силе / экспертности.</div></div></div>
+      <div class="principle"><div class="principle-num">3</div><div><div class="principle-title">Content Clustering</div><div class="principle-text">Из одной темы делаем 3–6 единиц контента. Не один ролик — кластер.</div></div></div>
+      <div class="principle"><div class="principle-num">4</div><div><div class="principle-title">Edit & Distribute</div><div class="principle-text">Контент выходит не "как получится", а сериями и волнами. По платформам через repurposing.</div></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)"><div class="section-num">②</div><div class="section-title">Недельный ритм · Weekly Engine</div><div class="section-arrow open">▶</div></div>
+    <div class="section-body">
+      <div class="week-row"><div class="week-label">1 боль недели</div><div class="week-content">Например: confusing pricing / bad wall prep / cheap install mistakes / why contractors fail wallpaper. Вся неделя крутится вокруг неё.</div></div>
+      <div class="week-row"><div class="week-label">3–4 viral hooks</div><div class="week-content">Pain, myth, truth, critique, humor, hot take. Ловит новую аудиторию.</div></div>
+      <div class="week-row"><div class="week-label">2–3 authority</div><div class="week-content">Educational, process, design logic, material guidance, expert explanation.</div></div>
+      <div class="week-row"><div class="week-label">1–2 trust / convert</div><div class="week-content">How we work, case logic, workflow, client clarity, result with explanation.</div></div>
+      <div class="week-row"><div class="week-label">Daily stories</div><div class="week-content">Glue layer. Behind the scenes, soft selling, proof that you're active.</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)"><div class="section-num">③</div><div class="section-title">Частота по платформам</div><div class="section-arrow open">▶</div></div>
+    <div class="section-body">
+      <div class="platform">
+        <div class="platform-header"><div class="platform-icon">📸</div><div><div class="platform-name">Instagram</div><div class="platform-role">Главная сцена бренда и лидов</div></div><div class="platform-freq">5–7 Reels + stories daily</div></div>
+        <ul class="checklist">
+          <li>5–7 Reels в неделю — основной движок</li>
+          <li>2–3 Carousel posts — для сохранений и authority</li>
+          <li>Stories ежедневно — пульс бренда</li>
+        </ul>
+      </div>
+      <div class="platform">
+        <div class="platform-header"><div class="platform-icon">🎵</div><div><div class="platform-name">TikTok</div><div class="platform-role">Вирусность и тестирование болей</div></div><div class="platform-freq">1–2 видео в день</div></div>
+        <ul class="checklist">
+          <li>Более сырой и прямой чем Instagram</li>
+          <li>Тестируем боли, ищем триггеры, заходим в холодную аудиторию</li>
+          <li>Hook-first videos, rants, relatable pain, direct opinions</li>
+        </ul>
+      </div>
+      <div class="platform">
+        <div class="platform-header"><div class="platform-icon">📌</div><div><div class="platform-name">Pinterest</div><div class="platform-role">Визуальный long-tail актив</div></div><div class="platform-freq">5–10 пинов в неделю</div></div>
+        <ul class="checklist">
+          <li>Before/after, room inspiration, wallpaper boards</li>
+          <li>SEO в описаниях — ключевые слова обязательно</li>
+          <li>Пин живёт годами в отличие от Reels (48 часов)</li>
+        </ul>
+      </div>
+      <div class="platform">
+        <div class="platform-header"><div class="platform-icon">▶️</div><div><div class="platform-name">YouTube</div><div class="platform-role">Глубина и долгосрочное доверие</div></div><div class="platform-freq">1–3 long + 2–4 Shorts/нед</div></div>
+        <ul class="checklist">
+          <li>Shorts — нарезки из TikTok и Instagram</li>
+          <li>Long-form: full project walkthrough, deep breakdowns</li>
+          <li>Результат через 6–12 месяцев, но контент живёт вечно</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)"><div class="section-num">④</div><div class="section-title">Repurposing · одна идея везде</div><div class="section-arrow open">▶</div></div>
+    <div class="section-body">
+      <div class="note">Не снимать отдельный контент для каждой платформы. Одна сильная идея → несколько адаптаций.</div>
+      <ul class="checklist">
+        <li>1 Instagram Reel</li>
+        <li>1 TikTok version (более сырая версия)</li>
+        <li>1 Story breakdown (3–5 stories)</li>
+        <li>1 Carousel (если тема обучающая)</li>
+        <li>1 Pinterest graphic / pin</li>
+        <li>1 YouTube Short</li>
+        <li>Иногда 1 long-form YouTube expansion</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)"><div class="section-num">⑤</div><div class="section-title">Как понимать что контент работает</div><div class="section-arrow open">▶</div></div>
+    <div class="section-body">
+      <div class="note">Не смотреть только на просмотры. Смотреть на сигналы которые реально важны.</div>
+      <ul class="checklist">
+        <li>Высокий retention — люди досматривают</li>
+        <li>Высокий share rate — пересылают друзьям</li>
+        <li>Много saves — сохраняют</li>
+        <li>Comments with opinion — спорят, соглашаются</li>
+        <li>Inbound DMs — пишут напрямую</li>
+        <li>Profile visits — хотят узнать больше</li>
+      </ul>
+      <div class="note" style="margin-top:12px;"><strong>Самый важный сигнал:</strong> если одна и та же тема стабильно цепляет — её не бросают. Её удваивают через разные форматы и углы.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ======= MATRIX ======= -->
+<div class="panel" id="panel-matrix">
+
+  <div class="note" style="margin-bottom:16px;"><strong>Pain → Angle → Series → Format → Platform</strong><br>Вот как из одной боли собирается конкретный ролик для конкретной платформы.</div>
+
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)"><div class="section-num">①</div><div class="section-title">Content Matrix · Полная таблица</div><div class="section-arrow open">▶</div></div>
+    <div class="section-body" style="overflow-x:auto;">
+      <table class="matrix">
+        <tr><th>Pain</th><th>Angle</th><th>Series</th><th>Format</th><th>Platform</th></tr>
+        <tr><td>Цена</td><td>"Cheap becomes expensive"</td><td>What Nobody Tells You</td><td>Talking head</td><td>TikTok + IG Reel</td></tr>
+        <tr><td>Цена</td><td>"What you're really paying for"</td><td>Why This Matters</td><td>Educational breakdown</td><td>Instagram Carousel</td></tr>
+        <tr><td>Цена</td><td>"Client thinks vs reality"</td><td>Clients Think / Reality</td><td>Humor skit</td><td>TikTok</td></tr>
+        <tr><td>Wall Prep</td><td>"Fails before install starts"</td><td>What Nobody Tells You</td><td>Opinion + visual</td><td>IG Reel + TikTok</td></tr>
+        <tr><td>Wall Prep</td><td>"Why prep matters more"</td><td>Why This Matters</td><td>Process authority</td><td>YouTube + IG</td></tr>
+        <tr><td>Качество</td><td>"Why it looks cheap"</td><td>This Is Why It Looks Cheap</td><td>Pain + visual proof</td><td>IG Reel + TikTok</td></tr>
+        <tr><td>Подрядчики</td><td>"If your contractor says this, run"</td><td>Stop Doing This</td><td>Direct warning</td><td>TikTok + IG</td></tr>
+        <tr><td>Подрядчики</td><td>"General contractors + wallpaper"</td><td>Wallpaper Truths</td><td>Short opinion</td><td>TikTok</td></tr>
+        <tr><td>Выбор обоев</td><td>"Looks good online, bad in life"</td><td>How to Choose</td><td>Before/after + explain</td><td>IG Reel + Pinterest</td></tr>
+        <tr><td>Выбор обоев</td><td>"Stop choosing like this"</td><td>Stop Doing This</td><td>Quick take</td><td>TikTok + IG Story</td></tr>
+        <tr><td>Процесс</td><td>"How it actually works"</td><td>How We Do It Right</td><td>Process walkthrough</td><td>YouTube + IG</td></tr>
+        <tr><td>Процесс</td><td>"What nobody explains"</td><td>What It Looks Like</td><td>Conversion content</td><td>IG Reel + Stories</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)"><div class="section-num">②</div><div class="section-title">Top 5 тем для старта</div><div class="section-arrow open">▶</div></div>
+    <div class="section-body">
+      <div class="note">Если выбирать куда бить сразу — вот они.</div>
+      <div class="principle"><div class="principle-num">1</div><div><div class="principle-title">"Wallpaper isn't expensive. Bad prep is."</div><div class="principle-text">Самая сильная тема. Ломает предположение, вызывает реакцию, доказывает экспертность.</div></div></div>
+      <div class="principle"><div class="principle-num">2</div><div><div class="principle-title">"Why most wallpaper jobs look cheap"</div><div class="principle-text">Визуальная боль. Легко показать примеры. Сильный retention.</div></div></div>
+      <div class="principle"><div class="principle-num">3</div><div><div class="principle-title">"If your contractor says this, run"</div><div class="principle-text">Предупреждение. Высокая пересылаемость. Формат-убийца.</div></div></div>
+      <div class="principle"><div class="principle-num">4</div><div><div class="principle-title">"The biggest mistake happens before installation"</div><div class="principle-text">Wall prep тема. Люди не знают — узнают от вас. Строит authority.</div></div></div>
+      <div class="principle"><div class="principle-num">5</div><div><div class="principle-title">"Why people don't understand wallpaper pricing"</div><div class="principle-text">Снимает страх цены. Объясняет ценность. Работает как pre-sell.</div></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)"><div class="section-num">③</div><div class="section-title">Что нельзя делать · Антипаттерны</div><div class="section-arrow open">▶</div></div>
+    <div class="section-body">
+      <ul class="checklist">
+        <li>Просто красивые нарезки без мысли — generic aesthetic videos</li>
+        <li>Пустой lifestyle — красиво но пусто</li>
+        <li>Overly polished fake luxury — неаутентично</li>
+        <li>Хаотичные random uploads — нет системы</li>
+        <li>Мотивационный бизнес-контент не по теме</li>
+        <li>Overly salesy "book now" every time — дешёво</li>
+        <li>"Что успели — то выложили" — слабая модель</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="manifesto">
+    <div class="manifesto-quote">"Agai Actions не должен 'постить контент'.<br>Он должен строить медиа-присутствие<br><em>вокруг своей категории.</em>"</div>
+    <div class="manifesto-sub">Обычные бизнесы что-то выкладывают. Сильные бренды системно занимают информационное пространство в своей нише. Вам нужно второе.</div>
+  </div>
+
+</div>
+
+<script>
+function showPanel(name,el){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggle(header){
+  const body=header.nextElementSibling;
+  const arrow=header.querySelector('.section-arrow');
+  const isOpen=body.style.display!=='none';
+  body.style.display=isOpen?'none':'block';
+  arrow.classList.toggle('open',!isOpen);
+}
+document.querySelectorAll('.section-body').forEach(b=>b.style.display='block');
+document.querySelectorAll('.section-arrow').forEach(a=>a.classList.add('open'));
+</script>
+</body>
+</html>
